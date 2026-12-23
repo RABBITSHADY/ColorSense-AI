@@ -1,0 +1,12 @@
+{
+  "inference_ms": 297.94,
+  "model": "ColorSense Engine v1.0",
+  "probability_a": 0.6700344085693359,
+  "probability_b": 0.32996559143066406,
+  "request_id": "00ee999ad0bc4e03b8159a452cb7bb9a",
+  "score_a": 0.19701889157295227,
+  "score_b": 0.05535074323415756,
+  "source": "live",
+  "status": "ok",
+  "winner": "A"
+}
