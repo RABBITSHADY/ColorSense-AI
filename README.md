@@ -2,7 +2,7 @@
 
 同一张商品照，两版调色。先看图做决定，再对照模型偏好，最后把选片意见交给品牌审核人。
 
-**[打开选片台](https://rabbitshady.github.io/ColorSense-AI/)**　[12 组样片](https://rabbitshady.github.io/ColorSense-AI/#library)　[电商试点与排障](docs/FIELD_GUIDE.md)　[API 接入](docs/API.md)　[English](README_EN.md)
+**[打开选片台](https://rabbitshady.github.io/ColorSense-AI/)**　[联调验收](https://rabbitshady.github.io/ColorSense-AI/#delivery)　[12 组样片](https://rabbitshady.github.io/ColorSense-AI/#library)　[电商试点与排障](docs/FIELD_GUIDE.md)　[API 接入](docs/API.md)　[English](README_EN.md)
 
 [![ColorSense AI 选片台，拖动分界线比较冷暖变化](assets/home1440.png)](https://rabbitshady.github.io/ColorSense-AI/)
 
@@ -10,7 +10,9 @@
 
 1. 打开[午后咖啡](https://rabbitshady.github.io/ColorSense-AI/#play/1)，并排查看杯身和木桌。切到滑动对比，拖动分界线看看同一处细节。
 2. 选择 A 或 B，点击「查看 AI 选择」。下载 PDF，核对报告中的图片顺序和模型建议。
-3. 继续下一组，或在「本轮总结」保存个人选择记录。切换分类或离开选片台会重开一轮。
+3. 进入「复核清单」，筛出有分歧的样片。放大两张原图对照，采纳一个版本或整组退回，写下理由后导出 CSV 或 JSON。
+
+切换页面或分类会保留已揭晓的记录。重新盲选同一组会更新原记录，刷新页面或开启新一轮会清空本轮记录。请先导出。
 
 公开站使用真实模型预计算结果，不接收上传。两种输入顺序分别计算，换位后读取对应结果。浏览器只在本页内存中保留选择，并在本地生成报告。
 
@@ -25,7 +27,20 @@
 
 [观看早期界面实录（MP4）](frontend/demo.mp4)　[摄影素材来源与许可](docs/RIGHTS.md)
 
-## 怎样把选片结果交还给运营？
+## 把选图意见交给品牌审核
+
+![演示操作，人工检查咖啡样片的文件和版本](assets/review1440.png)
+
+复核时同时保留盲选文件、模型偏好文件和人工定稿文件。待复核或退回的记录不会填入定稿文件。图中选择与意见来自演示操作。
+
+## 批量结果错位时，怎样防止发错图？
+
+[![模拟重复行号导致整批拦截](assets/delivery.png)](https://rabbitshady.github.io/ColorSense-AI/#delivery)
+
+打开[联调验收](https://rabbitshady.github.io/ColorSense-AI/#delivery)，先看两组商品如何从乱序结果回到原 SKU。然后选择「重复行号」，核对整批拦截原因。最后切到「单项超时」，仅复测失败项，下载验收记录查看两次任务的对应关系。
+
+样片与双向概率来自已公开的预计算记录。任务号、错单及复测过程是本地演练。网页不会访问客户系统，也不会写入真实商品库。
+
 
 运营说「选 B」，但摄影师刚刚交换了左右图。若交接单只记下字母，最终上架的可能是另一张。试点需要把界面位置还原成具体的文件版本。
 

@@ -64,12 +64,12 @@ task_id = client.batch(pairs)
 rows = reconcile(task_id, CATALOG, client.wait(task_id))
 for row in rows:
     print(row["sku"], row.get("suggested_file", "人工复核"))</pre>
- <div class="row"><a href="${repo}/examples/store.py">查看完整 SDK 示例 ↗</a><a href="${repo}/docs/FIELD_GUIDE.md">查看交付与排查步骤 ↗</a></div></article>`;
+ <div class="row"><a href="#delivery">现场演练联调验收 →</a><a href="${repo}/examples/store.py">查看完整 SDK 示例 ↗</a><a href="${repo}/docs/FIELD_GUIDE.md">查看交付与排查步骤 ↗</a></div></article>`;
 }
 const faq = [
   [
     '如何快速体验？',
-    '在选片台按 A 或 B 盲选，再点击「查看 AI 选择」。左右方向键可切换样片。继续下一组或查看本轮总结。交换版本会清空当前选择。首页首张采用固定顺序，其余样片随机换位，两个方向均经过模型评估。',
+    '在选片台按 A 或 B 盲选，再点击「查看 AI 选择」。左右方向键可切换样片。在「复核清单」中查看本轮总结、采纳版本或退回样片。切换页面保留本轮记录，刷新或开启新一轮会清空记录。交换版本会清空当前选择。首页首张采用固定顺序，其余样片随机换位，两个方向均经过模型评估。',
   ],
   [
     '图片与描述有什么要求？',

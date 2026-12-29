@@ -1,3 +1,4 @@
+import { makeRecord, reviewSession } from './session.js';
 import { report } from './report.js';
 import { docs } from './docs.js';
 const $ = (s) => document.querySelector(s),
@@ -138,7 +139,6 @@ function startRound(cat = '全部', index = 0, home = false) {
   category = cat;
   round = cases.filter((c) => cat === '全部' || c.category === cat);
   ix = index >= 0 && index < round.length && Number.isInteger(index) ? index : 0;
-  votes = [];
   beginShot(home);
 }
 function beginShot(home = false) {
@@ -156,7 +156,14 @@ function move(index) {
   show();
   scrollTo(0, 0);
 }
+function refreshCount() {
+  $('#reviewCount').textContent = votes.length;
+}
+function allSeen() {
+  return round.every((sample) => votes.some((v) => v.id.replace(/-R$/, '') === sample.id));
+}
 function show() {
+  refreshCount();
   const orig = round[ix],
     c = flipped
       ? { ...orig, ...orig.reverse, image_a: orig.image_b, image_b: orig.image_a, id: orig.id + '-R' }
@@ -164,7 +171,7 @@ function show() {
   const answered = votes.some((v) => v.id.replace(/-R$/, '') === orig.id);
   main.innerHTML = `<section class="desk">
  <div class="toolbar">
-  <div class="identity"><h1>${c.title}</h1><span class="annotation">${c.category}摄影</span><span class="source">预计算样片</span></div>
+  <div class="identity"><span class="sample-no">${orig.id}</span><h1>${c.title}</h1><span class="annotation">${c.category}摄影</span><span class="source">预计算样片</span></div>
   <div class="controls">
    <div class="modes"><button id="split" aria-pressed="${split}">${icon('swipe')}滑动对比</button><button id="pair" aria-pressed="${!split}">${icon('pair')}并排查看</button></div>
    <button id="swap" title="交换两图顺序" ${locked ? 'disabled' : ''}>${icon('swap')}交换</button>
@@ -173,16 +180,17 @@ function show() {
  </div>
  <div class="viewer ${split ? 'wipe' : 'side'}">${split ? slider(c.image_a, c.image_b) : frame(c.image_a, 'A') + frame(c.image_b, 'B')}</div>
  <div class="actions">
-  ${['A', 'B'].map((k) => `<button class="choice ${vote === k ? 'selected' : ''}" aria-pressed="${vote === k}" ${locked ? 'disabled' : ''} data-vote="${k}"><span>${vote === k ? '已选' : '选'} ${k}</span><kbd>${k}</kbd></button>`).join('')}
+  ${['A', 'B'].map((k) => `<button class="choice ${vote === k ? 'selected' : ''}" aria-pressed="${vote === k}" ${locked ? 'disabled' : ''} data-vote="${k}"><span>${vote === k ? '已选' : '选择'} ${k}</span><kbd>${k}</kbd></button>`).join('')}
   <div class="prompt">${locked ? `<span>你的选择 <strong>${vote}</strong>　模型偏好 <strong>${c.winner === 'tie' ? '持平' : c.winner}</strong></span>` : vote ? `<button class="primary" id="reveal">查看 AI 选择 ${icon('next')}</button>` : `<strong>你更喜欢哪种色温？</strong><span>${split ? '拖动分界线，' : ''}选好后再看模型偏好</span>`}</div>
  </div>
  <div id="error" role="alert" class="error"></div>
  ${
    locked
      ? result(c, '你选了 ' + vote + '，与 AI ' + (vote === c.winner ? '一致' : '有分歧') + '。') +
-       `<div class="between notice"><span>本轮一致　${votes.filter((x) => x.match).length} / ${votes.length}</span><div class="row"><button id="finish">查看本轮总结</button><button class="primary" id="next">${votes.length < round.length ? '下一组 →' : '生成总结'}</button></div></div>`
+       `<div class="between notice"><span>本轮盲选 ${votes.length} 组　与 AI 一致 ${votes.filter((x) => x.match).length} 组</span><div class="row"><button id="finish">复核与定稿</button><button class="primary" id="next">${!allSeen() ? '下一组 →' : '查看总结'}</button></div></div>`
      : ''
  }
+ ${answered && !locked ? '<div class="repeat">该组已有记录。再次揭晓将替换原选择和复核意见。<a href="#review">查看清单 →</a></div>' : ''}
  <div class="film">
   <div class="rack">
    <div class="row">${filter(category)}<span class="count"><b>${pad(ix + 1)}</b> / ${pad(round.length)}</span></div>
@@ -191,10 +199,10 @@ function show() {
   <div class="strips" aria-label="切换样片">${round.map((img, n) => `<button class="shot" data-index="${n}" aria-label="${img.title}" title="${img.title}" aria-pressed="${ix === n}"><img src="${img.image_a.replace('images/', 'thumbs/')}" fetchpriority="low" alt="">${votes.some((v) => v.id.replace(/-R$/, '') === img.id) ? '<b>✓</b>' : ''}</button>`).join('')}</div>
  </div>
  <div class="metadata"><span>${locked ? c.id : orig.id}　${c.description}</span><span>摄影　${c.credit}　<a href="${c.origin}" target="_blank" rel="noreferrer">${c.license} ↗</a></span></div>
- ${votes.length && !locked ? `<button id="finish">查看本轮总结（${votes.length} 组）</button>` : ''}
+ ${votes.length && !locked ? `<button id="finish">复核清单（${votes.length} 组）</button>` : ''}
  </section>
  <div class="footnote"><strong>色温偏好评估</strong><p>每组样片由同一原图调色而成。模型按两种输入顺序分别预先评估，换位后会读取对应结果。这里比较的是调色偏好，不能据此测量开尔文值或判断色彩还原是否准确。</p>
- <p>选择仅保留在当前页。切换类别或离开选片台会重开一轮，重选同一组会更新原记录。</p>
+ <p>「复核清单」按样片编号保存本轮选择，切换页面与分类不会丢失。重复揭晓同一组会替换原记录。请在刷新或开启新一轮前导出。</p>
  <div class="row"><a href="#solutions">查看行业试点方案 →</a><a href="#api">核对系统接入 →</a><a href="#help">使用帮助 →</a></div></div>`;
   const viewer = $('.viewer');
   const pictures = Array.from(viewer.querySelectorAll('img'));
@@ -258,7 +266,7 @@ function show() {
     t.onclick = () => {
       if (+t.dataset.index !== ix) move(+t.dataset.index);
     };
-  if ($('#finish')) $('#finish').onclick = finish;
+  if ($('#finish')) $('#finish').onclick = () => finish(c.id);
   if (!locked) {
     for (const b of document.querySelectorAll('[data-vote]'))
       b.onclick = () => {
@@ -276,7 +284,7 @@ function show() {
       $('#reveal').onclick = () => {
         if (!vote) return;
         locked = true;
-        const record = { id: c.id, title: c.title, vote, winner: c.winner, match: vote === c.winner };
+        const record = makeRecord(c, vote);
         if (answered) votes[votes.findIndex((v) => v.id.replace(/-R$/, '') === orig.id)] = record;
         else votes.push(record);
         show();
@@ -285,7 +293,7 @@ function show() {
   } else {
     bindReport(c);
     $('#next').onclick = () => {
-      if (votes.length === round.length) return finish();
+      if (allSeen()) return finish(c.id);
       let dest = ix;
       do {
         dest = (dest + 1) % round.length;
@@ -311,14 +319,31 @@ document.addEventListener('keydown', (e) => {
   if (e.key === 'ArrowLeft') $('#prev').click();
   if (e.key === 'ArrowRight') $('#forward').click();
 });
-function finish() {
-  const count = votes.filter((v) => v.match).length;
-  main.innerHTML = `<div class="eyebrow">本轮偏好总结</div><h1>${votes.length} 组照片中，你和 AI 有 ${count} 次选择相同</h1><p>只统计本轮所选版本。图对及顺序会影响结果，请勿用作审美能力或性格测评。</p><table><tr><th>场景</th><th>你</th><th>AI</th><th>一致</th></tr>${votes.map((v) => `<tr><td>${v.title}　${v.id}</td><td>${v.vote}</td><td>${v.winner}</td><td>${v.match ? '是' : '否'}</td></tr>`).join('')}</table><p class="row"><button id="again">再试一轮</button><button id="save">保存记录</button></p>`;
-  $('#again').onclick = () => {
-    startRound();
-    scrollTo(0, 0);
+function finish(focusID) {
+  if (location.hash !== '#review') history.pushState(null, '', '#review');
+  main.dataset.page = 'review';
+  document.querySelectorAll('nav a').forEach((a) => a.classList.remove('active'));
+  $('.review-link').classList.add('active');
+  const play = (index, home) => {
+    const hash = home ? '#home' : '#play/' + index;
+    history.replaceState(null, '', hash);
+    routeChange();
   };
-  $('#save').onclick = () => download(new Blob([JSON.stringify(votes, null, 2)]), 'preferences.json');
+  reviewSession(
+    main,
+    votes,
+    download,
+    () => {
+      votes = [];
+      refreshCount();
+      play(9, true);
+    },
+    () => {
+      const next = cases.findIndex((sample) => !votes.some((v) => v.id.replace(/-R$/, '') === sample.id));
+      play(next < 0 ? 9 : next, next < 0);
+    },
+    focusID,
+  );
   scrollTo(0, 0);
 }
 async function live(batch = false) {
@@ -563,6 +588,7 @@ async function go() {
   scrollTo(0, 0);
   const [r, sub] = (location.hash.slice(1) || 'home').split('/');
   route = r;
+  $('.review-link').classList.toggle('active', r === 'review');
   main.dataset.page = ['play', 'home'].includes(r) ? 'desk' : r;
   dlg.close();
   document
@@ -571,7 +597,12 @@ async function go() {
   if (!cases.length) cases = await (await read('cases.json')).json();
   if (id !== gen) return;
   if (r === 'home') startRound('全部', 9, true);
-  else if (r === 'library') library();
+  else if (r === 'review') finish();
+  else if (r === 'delivery') {
+    main.textContent = '正在载入联调验收…';
+    const { mountDelivery } = await import('./delivery.js');
+    if (id === gen) mountDelivery(main, cases);
+  } else if (r === 'library') library();
   else if (r === 'play') startRound('全部', Number(sub) || 0);
   else if (r === 'live' || r === 'batch') await live(r === 'batch');
   else {

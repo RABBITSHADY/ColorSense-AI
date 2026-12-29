@@ -2,7 +2,7 @@
 
 One product photo, two color grades. Pick a version before seeing the model’s preference, then check which file should go to the brand reviewer.
 
-**[Open the viewer](https://rabbitshady.github.io/ColorSense-AI/)**　[12 sample pairs](https://rabbitshady.github.io/ColorSense-AI/#library)　[Retail field guide](docs/FIELD_GUIDE.md)　[API](docs/API.md)　[中文](README.md)
+**[Open the viewer](https://rabbitshady.github.io/ColorSense-AI/)**　[Run a batch check](https://rabbitshady.github.io/ColorSense-AI/#delivery)　[12 sample pairs](https://rabbitshady.github.io/ColorSense-AI/#library)　[Retail field guide](docs/FIELD_GUIDE.md)　[API](docs/API.md)　[中文](README.md)
 
 [![Drag the divider to compare two grades of the same photograph](assets/home1440.png)](https://rabbitshady.github.io/ColorSense-AI/)
 
@@ -10,7 +10,7 @@ One product photo, two color grades. Pick a version before seeing the model’s 
 
 1. Open the [coffee sample](https://rabbitshady.github.io/ColorSense-AI/#play/1). Compare the white cup and wooden table side by side, then drag the divider in the sliding view.
 2. Pick A or B and reveal the model’s choice. Download the PDF and check the image order and recommendation against the screen.
-3. Try another pair or save your choices from the session summary. Changing categories or leaving the viewer starts a new round.
+3. Open the review queue (复核清单). Filter disagreements, approve a version or return the pair, and export CSV or JSON. Revealed records persist across pages and categories. Revisiting a pair and revealing a new choice replaces its record. Export before refreshing or starting a new round.
 
 The public site uses precomputed model outputs. It accepts no uploads. Both input orders were evaluated independently, so swapping the images loads the matching prediction. The browser keeps your choices in memory and creates the report locally.
 
@@ -24,6 +24,16 @@ The public site uses precomputed model outputs. It accepts no uploads. Both inpu
 </details>
 
 [Watch an earlier version of the interface (MP4)](frontend/demo.mp4)　[Photo credits and rights](docs/RIGHTS.md)
+
+## Review and reconcile
+
+![Illustrative review actions on the public samples](assets/review1440.png)
+
+Reviewers can trace their initial pick, the model suggestion and the approved filename separately. Pending and returned pairs have no final file.
+
+[![Simulated duplicate row and blocked handoff](assets/delivery.png)](https://rabbitshady.github.io/ColorSense-AI/#delivery)
+
+Open the [batch exercise](https://rabbitshady.github.io/ColorSense-AI/#delivery). Start with out-of-order rows, then try a duplicate index, a missing row, a wrong task ID or a timeout. Retry just the failed item and export the record. Task IDs and transport faults are simulated locally. Image preferences come from the published examples.
 
 ## Which file goes into the catalog?
 

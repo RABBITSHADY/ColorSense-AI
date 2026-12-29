@@ -995,3 +995,610 @@ textarea {
     font-size: 12px;
   }
 }
+
+/* Keep photo surfaces neutral, and reserve the accent for user decisions. */
+.links .review-link,
+.sample-no,
+.repeat,
+.reviewtotal,
+.reviewprogress,
+#reviewTabs,
+.latest {
+  display: flex;
+  align-items: center;
+}
+.links .review-link {
+  gap: 8px;
+  padding: 6px 10px;
+  border: 1px solid #494a4c;
+  border-radius: 5px;
+  color: var(--ink);
+}
+.review-link.active,
+.links .review-link:hover {
+  border-color: var(--amber);
+}
+#reviewCount {
+  font: 500 13px var(--mono);
+  color: var(--amber);
+  padding: 2px 0 2px 8px;
+  border-left: 1px solid #515152;
+}
+nav {
+  gap: clamp(18px, 2.35vw, 38px);
+}
+.links {
+  gap: 17px;
+}
+.repo {
+  padding-left: 17px;
+}
+.identity .sample-no {
+  font: 500 13px var(--mono);
+  color: var(--amber);
+  letter-spacing: 0.06em;
+  padding-right: 14px;
+  border-right: 1px solid #444649;
+}
+.identity .source {
+  font-size: 12px;
+}
+.desk .choice:not(:disabled):hover {
+  border-color: var(--amber);
+}
+.desk .choice.selected {
+  box-shadow: 0 0 0 1px var(--amber);
+}
+.desk .choice kbd {
+  border-color: currentColor;
+  opacity: 0.68;
+}
+.desk #swap,
+.desk #full {
+  border-color: #404143;
+  border-radius: 5px;
+}
+.desk .modes .active,
+.desk .modes button[aria-pressed='true'] svg {
+  color: var(--amber);
+}
+.desk .photo,
+.desk .frame {
+  border-radius: 7px;
+}
+.desk .photo .tag,
+.desk .photo .tagb,
+.desk .frame .tag {
+  background: #0b1018b3;
+  font:
+    600 15px/1.1 -apple-system,
+    Helvetica,
+    sans-serif;
+  border: 1px solid #fff4;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+}
+.desk .frame .zoom {
+  font-family: inherit;
+}
+.repeat {
+  font-size: 13px;
+  color: var(--dim);
+  gap: 12px;
+  padding-bottom: 14px;
+  flex-wrap: wrap;
+}
+.repeat a {
+  white-space: nowrap;
+}
+.desk .metadata {
+  font-variant-numeric: tabular-nums;
+}
+.desk .rack select {
+  border: 1px solid var(--line);
+  background: transparent;
+}
+.desk .track {
+  height: 6px;
+  border-radius: 3px;
+  overflow: hidden;
+}
+.desk .metrics b:first-child {
+  color: var(--blue);
+}
+.desk .metrics b:last-child {
+  color: var(--amber);
+}
+.desk .summary > p {
+  font-size: 14px;
+  margin-bottom: 9px;
+}
+.desk .notice > span {
+  font-size: 14px;
+  color: var(--dim);
+}
+.desk .notice {
+  border-bottom: 1px solid var(--line);
+}
+.desk .notice + .film {
+  border-top: 0;
+}
+.desk .shot b {
+  background: #171a1bdf;
+  color: var(--amber);
+  border-radius: 3px;
+}
+@media (min-width: 781px) and (max-width: 1150px) {
+  .repo {
+    display: none;
+  }
+  nav {
+    gap: 15px;
+  }
+  .bar,
+  .links {
+    gap: 10px;
+  }
+  .brand {
+    font-size: 20px;
+  }
+}
+@media (min-width: 781px) and (max-width: 990px) {
+  nav a[href='#help'],
+  .review-link svg {
+    display: none;
+  }
+  .links a,
+  nav a {
+    font-size: 13px;
+  }
+  .links .live {
+    padding: 5px 7px;
+  }
+}
+@media (max-width: 780px) {
+  .links .review-link {
+    gap: 6px;
+    padding: 5px 8px;
+    font-size: 13px;
+  }
+  .identity .sample-no {
+    padding-right: 9px;
+    font-size: 12px;
+  }
+  .desk .photo .tag,
+  .desk .photo .tagb,
+  .desk .frame .tag {
+    width: 29px;
+    height: 29px;
+    font-size: 14px;
+  }
+  .controls {
+    gap: 7px;
+  }
+  .identity .annotation {
+    display: none;
+  }
+  .desk .notice > .row {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .desk .choice {
+    padding-inline: 10px;
+  }
+  .desk .prompt {
+    white-space: nowrap;
+  }
+  .desk .actions {
+    grid-template-columns: 1fr min-content 1fr;
+  }
+}
+@media (max-width: 560px) {
+  .links:has(.live:not([hidden])) .review-link svg {
+    display: none;
+  }
+  .links .live {
+    font-size: 12px;
+  }
+  nav a[href='#help'] {
+    display: none;
+  }
+}
+@media (max-width: 450px) {
+  .links .live {
+    order: 2;
+  }
+  .links {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 6px;
+  }
+  .bar:has(.live:not([hidden])) .brand {
+    font-size: 17px;
+  }
+  .bar:has(.live:not([hidden])) .brand img {
+    width: 21px;
+    height: 21px;
+    margin-right: 5px;
+  }
+  .bar:has(.live:not([hidden])) #reviewCount {
+    display: none;
+  }
+}
+@media (max-width: 365px) {
+  nav a {
+    font-size: 12px;
+  }
+  .brand {
+    font-size: 18px;
+  }
+  .brand img {
+    width: 24px;
+    height: 24px;
+    margin-right: 7px;
+  }
+  .desk .choice {
+    font-size: 12px;
+    padding: 10px 8px;
+  }
+  .controls button {
+    padding-inline: 4px;
+    gap: 4px;
+  }
+  .desk .prompt span {
+    white-space: normal;
+  }
+  .desk #reveal {
+    padding-inline: 9px;
+  }
+  .desk .prompt {
+    min-width: 116px;
+  }
+  .desk .prompt strong {
+    font-size: 13px;
+  }
+  .desk .rack a {
+    margin-right: 0;
+  }
+  .desk .rack .row {
+    gap: 6px;
+  }
+  .desk .toolbar .identity h1 {
+    font-size: 19px;
+  }
+}
+
+/* A session retains the original vote and input order, separate from the final decision. */
+main[data-page='review'] {
+  max-width: 1230px;
+  padding-top: 36px;
+}
+.session {
+  font-variant-numeric: tabular-nums;
+}
+.session .eyebrow {
+  margin-bottom: 5px;
+}
+.session .reviewhead {
+  align-items: flex-end;
+}
+.reviewhead h1 {
+  font-weight: 600;
+  font-size: 32px;
+}
+.reviewtotal {
+  justify-content: space-between;
+  gap: 15px;
+  margin: 28px 0;
+  padding-block: 18px;
+  border-block: 1px solid var(--line);
+  color: var(--dim);
+}
+.reviewtotal b {
+  font: 500 23px var(--mono);
+  color: var(--ink);
+}
+.reviewprogress {
+  gap: 16px;
+}
+.reviewprogress progress {
+  appearance: none;
+  width: 160px;
+  height: 6px;
+  border: 0;
+  background: var(--line);
+  accent-color: var(--amber);
+  border-radius: 3px;
+  overflow: hidden;
+}
+.reviewprogress progress::-webkit-progress-bar {
+  background: var(--line);
+}
+.reviewprogress progress::-webkit-progress-value {
+  background: var(--amber);
+}
+.reviewprogress progress::-moz-progress-bar {
+  background: var(--amber);
+}
+.reviewbody {
+  display: grid;
+  grid-template-columns: minmax(315px, 0.76fr) minmax(0, 1.24fr);
+  gap: 3.5vw;
+  align-items: start;
+}
+#reviewTabs {
+  gap: 24px;
+  border-bottom: 1px solid var(--line);
+}
+#reviewTabs button {
+  padding: 7px 0 11px;
+  border: 0;
+  border-radius: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  color: var(--dim);
+}
+#reviewTabs button span {
+  font: 13px var(--mono);
+}
+#reviewTabs button[aria-pressed='true'] {
+  color: var(--amber);
+  border-bottom-color: var(--amber);
+}
+.queue th,
+.queue td {
+  font-weight: 400;
+  font-size: 13px;
+  padding-inline: 6px;
+  color: var(--dim);
+}
+.queue td:not(:first-child),
+.queue th:not(:first-child) {
+  text-align: center;
+  white-space: nowrap;
+}
+.queue tbody tr {
+  cursor: pointer;
+}
+.queue tbody tr:hover {
+  background: var(--plate);
+}
+.queue .chosen {
+  background: #272520;
+  box-shadow: inset 2px 0 var(--amber);
+}
+.queue td.difference {
+  color: var(--amber);
+}
+.queue td button {
+  text-align: left;
+  font-size: 14px;
+  font-weight: 500;
+  padding: 0 4px;
+  background: none;
+  border: none;
+  gap: 12px;
+  color: var(--ink);
+}
+.queue td button img {
+  display: block;
+  width: 58px;
+  aspect-ratio: 1.36;
+  object-fit: cover;
+  border-radius: 3px;
+}
+.queue td button small {
+  display: block;
+  color: var(--muted);
+  font: 12px var(--mono);
+}
+#sheet {
+  background: #1c1d1f;
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  scroll-margin-top: 12px;
+}
+#sheet h2 {
+  font-size: 21px;
+  outline: none;
+}
+.proofs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-block: 16px 10px;
+}
+.proofs button {
+  width: 100%;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  cursor: zoom-in;
+  position: relative;
+  background: #121313;
+}
+.proofs img {
+  display: block;
+  aspect-ratio: 1.5;
+  width: 100%;
+  object-fit: contain;
+}
+.proofs span {
+  position: absolute;
+  top: 9px;
+  left: 9px;
+  padding: 2px 9px;
+  background: #0c0d0eaa;
+  border-radius: 4px;
+}
+.proofs figcaption {
+  margin-top: 8px;
+  font: 14px var(--mono);
+}
+.proofs figcaption div {
+  font:
+    13px/1.5 -apple-system,
+    sans-serif;
+  color: var(--amber);
+  margin-top: 4px;
+}
+.decision {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-top: 18px;
+}
+.decision button[aria-pressed='true'] {
+  border-color: var(--amber);
+  color: var(--amber);
+  background: #342d21;
+}
+.latest {
+  height: 55px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+}
+.latest button {
+  border: none;
+  background: none;
+  padding: 0;
+  font-size: 13px;
+  color: var(--dim);
+}
+#reviewNote {
+  margin: 8px 0 15px;
+  border-radius: 4px;
+  background: #151618;
+}
+#sheet label {
+  font-size: 14px;
+  color: var(--dim);
+}
+.reviewfoot {
+  margin-top: 32px;
+  border-top: 1px solid var(--line);
+  padding-top: 20px;
+}
+.session .muted {
+  font-size: 13px;
+}
+.empty-review {
+  display: grid;
+  grid-template-columns: 32% 1fr;
+  align-items: center;
+  gap: 42px;
+  margin: 40px 0;
+  padding-block: 28px;
+  border-block: 1px solid var(--line);
+}
+.empty-review img {
+  width: 100%;
+  border-radius: 5px;
+}
+@media (max-width: 880px) {
+  .reviewbody {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+  .session .queue {
+    max-height: 340px;
+    overflow: auto;
+  }
+  #reviewTabs {
+    position: sticky;
+    top: 0;
+    background: #151616;
+    z-index: 1;
+  }
+  .reviewprogress progress {
+    width: 80px;
+  }
+  .reviewhead h1 {
+    font-size: 27px;
+  }
+}
+@media (max-width: 680px) {
+  main[data-page='review'] {
+    padding-top: 24px;
+  }
+  .reviewtotal {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    margin: 18px 0;
+    padding-block: 12px;
+    font-size: 14px;
+  }
+  .reviewprogress progress {
+    flex: 1;
+  }
+  .reviewhead .row {
+    gap: 8px;
+  }
+  .reviewhead button {
+    padding: 8px;
+    font-size: 12px;
+  }
+  .reviewbody {
+    gap: 18px;
+  }
+  .reviewfoot {
+    gap: 15px;
+  }
+  #reviewTabs {
+    gap: 20px;
+  }
+  #reviewTabs button {
+    font-size: 13px;
+  }
+  .queue td button {
+    gap: 7px;
+    font-size: 13px;
+  }
+  .queue td button img {
+    width: 45px;
+  }
+  .queue th,
+  .queue td {
+    padding: 9px 4px;
+    font-size: 12px;
+  }
+  #sheet {
+    padding: 14px;
+  }
+  .proofs {
+    gap: 8px;
+  }
+  .proofs span {
+    font-size: 12px;
+    padding: 1px 7px;
+    top: 5px;
+    left: 5px;
+  }
+  .proofs figcaption,
+  .proofs figcaption div {
+    font-size: 12px;
+  }
+  .decision button {
+    font-size: 13px;
+    padding: 7px;
+  }
+  .empty-review {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    margin: 22px 0;
+  }
+}
+@media (max-width: 780px) {
+  nav {
+    gap: 0;
+  }
+  nav a {
+    white-space: nowrap;
+  }
+}

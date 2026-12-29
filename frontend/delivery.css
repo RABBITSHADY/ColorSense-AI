@@ -1,0 +1,416 @@
+/* Local delivery exercise. Keep the initial transport evidence visible after retest. */
+.d-lab {
+  --d-row: 141px;
+  --d-caption: 52px;
+  --d-track: #2b2d30;
+  --d-danger: #f4a893;
+  font-variant-numeric: tabular-nums;
+}
+.d-heading,
+.d-tabs,
+.d-item,
+.d-input,
+.d-output,
+.d-pair,
+.d-scale > div,
+.d-next,
+.d-diagnosis,
+.d-queue,
+.d-compare h2 {
+  display: flex;
+  align-items: center;
+}
+.d-heading,
+.d-next,
+.d-compare h2,
+.d-scale > div {
+  justify-content: space-between;
+  gap: 12px;
+}
+.d-lab button {
+  white-space: nowrap;
+}
+.d-heading h1 {
+  font-size: clamp(24px, 3vw, 34px);
+}
+.d-lab > p {
+  margin: 10px 0 24px;
+}
+.d-tabs {
+  gap: clamp(18px, 3vw, 40px);
+  border-bottom: 1px solid var(--line);
+}
+.d-tabs button {
+  color: var(--dim);
+  border: 0;
+  background: none;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  padding: 10px 1px;
+  margin-bottom: -1px;
+}
+.d-tabs button[aria-pressed='true'] {
+  border-bottom-color: var(--amber);
+  color: var(--amber);
+}
+.d-tabs button:hover {
+  color: var(--ink);
+}
+.d-compare {
+  display: grid;
+  grid-template-columns: minmax(0, 48fr) minmax(0, 11fr) minmax(0, 41fr);
+  margin: 18px 0 16px;
+}
+.d-compare h2 {
+  font-size: 15px;
+  font-weight: 530;
+  height: var(--d-caption);
+  border-bottom: 1px solid var(--line);
+}
+.d-compare code {
+  font: 13px var(--mono);
+  color: var(--muted);
+}
+.d-lines {
+  height: calc(2 * var(--d-row));
+  margin-top: var(--d-caption);
+  padding: 0 8px;
+}
+.d-lines svg {
+  height: 100%;
+  width: 100%;
+  overflow: visible;
+}
+.d-input,
+.d-output {
+  height: var(--d-row);
+  gap: clamp(8px, 1.3vw, 20px);
+  border-bottom: 1px solid var(--d-track);
+}
+.d-item {
+  gap: clamp(8px, 1.3vw, 20px);
+}
+.d-input b,
+.d-output b {
+  font-size: 14px;
+  font-weight: 530;
+}
+.d-input b {
+  font-family: var(--mono);
+}
+.d-input small,
+.d-output small {
+  display: block;
+  font: 12px/1.7 var(--mono);
+  color: var(--dim);
+  margin-top: 5px;
+}
+.d-index {
+  flex: none;
+  color: var(--blue);
+  font: 600 13px/1 var(--mono);
+}
+.d-index[data-index-no='2'] {
+  color: var(--amber);
+}
+.d-pair {
+  gap: 8px;
+  margin-left: auto;
+  min-width: 0;
+}
+.d-pair figure {
+  position: relative;
+  max-width: 116px;
+  min-width: 0;
+}
+.d-pair img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1.485;
+  object-fit: cover;
+  border-radius: 3px;
+}
+.d-pair figcaption {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  padding: 3px 5px;
+  background: #0b0c0dd4;
+  border-radius: 2px;
+  font: 600 11px/1 var(--mono);
+  color: #fff;
+}
+.d-pair small {
+  text-align: center;
+  font-size: 11px;
+}
+.d-input button {
+  background: transparent;
+  color: var(--dim);
+  border-color: var(--line);
+  padding: 8px;
+}
+.d-input button:hover {
+  background: var(--plate);
+  color: var(--ink);
+}
+.d-output {
+  padding-left: 4px;
+}
+.d-output.d-empty {
+  font-size: 14px;
+  justify-content: center;
+  color: var(--muted);
+}
+.d-output .d-alert {
+  margin-left: auto;
+  font-size: 13px;
+}
+.d-compare .d-alert {
+  color: var(--d-danger);
+}
+.d-scale {
+  flex: 1;
+  min-width: 0;
+  max-width: 66%;
+  margin-left: auto;
+  display: grid;
+  gap: 10px;
+}
+.d-scale > div:first-child {
+  font: 12px var(--mono);
+  gap: 6px;
+}
+.d-scale > div:first-child span:first-child {
+  color: var(--blue);
+}
+.d-scale > div:first-child span:last-child {
+  color: var(--amber);
+}
+.d-scale > div:last-child {
+  height: 5px;
+  border-radius: 2px;
+  overflow: hidden;
+  background: var(--amber);
+}
+.d-scale > div:last-child span {
+  height: 100%;
+  background: var(--blue);
+}
+#delivery-verdict {
+  border-left: 3px solid var(--blue);
+  background: #1f2124;
+  padding: 20px 24px;
+  margin: 24px 0;
+}
+#delivery-verdict:not([data-state='matched']) {
+  border-left-color: var(--d-danger);
+}
+#delivery-verdict h2 {
+  font-size: 18px;
+  color: var(--blue);
+}
+#delivery-verdict:not([data-state='matched']) h2 {
+  color: var(--d-danger);
+}
+.d-diagnosis {
+  font-weight: 500;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+.d-queue {
+  font-size: 14px;
+  color: var(--dim);
+  gap: 6px 32px;
+  margin: 12px 0;
+  flex-wrap: wrap;
+}
+.d-queue span {
+  font: 13px/1.75 var(--mono);
+}
+.d-queue b {
+  font-weight: 600;
+  color: var(--ink);
+}
+.d-next {
+  padding-top: 12px;
+  border-top: 1px solid #3b3e42;
+}
+.d-next p,
+.d-lab .d-source {
+  font-size: 14px;
+  line-height: 1.7;
+}
+.d-next p {
+  margin: 0;
+}
+.d-lab .d-source {
+  margin: 18px 0 12px;
+}
+.d-trace {
+  border-bottom: 1px solid var(--line);
+}
+.d-trace summary {
+  color: var(--dim);
+  font-size: 14px;
+}
+.d-trace pre {
+  max-height: 420px;
+}
+@media (max-width: 960px) {
+  .d-lab {
+    --d-row: 120px;
+  }
+  .d-pair {
+    gap: 6px;
+  }
+  .d-pair small {
+    font-size: 10px;
+  }
+  .d-input button {
+    padding: 6px;
+  }
+  .d-compare {
+    grid-template-columns: minmax(0, 48fr) minmax(0, 10fr) minmax(0, 42fr);
+  }
+  .d-scale > div:first-child {
+    font-size: 11px;
+  }
+  .d-input b,
+  .d-output b {
+    font-size: 13px;
+  }
+}
+@media (max-width: 760px) {
+  .d-lab {
+    --d-row: 122px;
+    --d-caption: 39px;
+  }
+  .d-compare {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    margin-top: 17px;
+  }
+  .d-lines {
+    display: none;
+  }
+  .d-input,
+  .d-output,
+  .d-item {
+    gap: 14px;
+  }
+  .d-pair figure {
+    max-width: 110px;
+  }
+  .d-output {
+    height: 68px;
+    padding: 0;
+  }
+  .d-next {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+  .d-diagnosis {
+    gap: 8px 12px;
+  }
+  .d-heading {
+    flex-wrap: wrap;
+  }
+  .d-tabs {
+    gap: 10px;
+  }
+  .d-tabs button {
+    font-size: 13px;
+  }
+  .d-pair small {
+    font-size: 11px;
+  }
+  .d-lab > p {
+    font-size: 14px;
+    margin: 10px 0 16px;
+  }
+  .d-lab .d-source {
+    font-size: 13px;
+  }
+  #delivery-verdict {
+    margin: 16px 0;
+    padding: 16px;
+  }
+  .d-scale {
+    max-width: 57%;
+  }
+}
+@media (max-width: 480px) {
+  main[data-page='delivery'] {
+    padding-top: 24px;
+  }
+  .d-heading h1 {
+    font-size: 21px;
+  }
+  .d-heading button {
+    font-size: 12px;
+    padding: 7px 9px;
+  }
+  .d-tabs {
+    gap: 0;
+    justify-content: space-between;
+  }
+  .d-tabs button {
+    font-size: clamp(12px, 3.5vw, 14px);
+    padding: 10px 0;
+  }
+  .d-lab {
+    --d-row: 112px;
+  }
+  .d-item {
+    display: block;
+  }
+  .d-item b {
+    font-size: 12px;
+  }
+  .d-input small {
+    margin-top: 3px;
+  }
+  .d-pair figure {
+    max-width: 105px;
+  }
+  .d-input,
+  .d-output {
+    gap: 9px;
+  }
+  .d-input button {
+    padding: 9px 7px;
+  }
+  .d-queue span {
+    font-size: 12px;
+  }
+  .d-diagnosis span {
+    font-size: 14px;
+  }
+  .d-scale > div:first-child {
+    font-size: 11px;
+  }
+}
+@media (max-width: 370px) {
+  .d-heading h1 {
+    font-size: 19px;
+  }
+  .d-heading {
+    gap: 4px;
+  }
+  .d-heading button {
+    padding-inline: 6px;
+  }
+  .d-lab {
+    --d-row: 96px;
+  }
+  .d-pair small {
+    font-size: 10px;
+  }
+  .d-pair figcaption {
+    font-size: 10px;
+  }
+  .d-scale > div:first-child {
+    font-size: 10px;
+  }
+}

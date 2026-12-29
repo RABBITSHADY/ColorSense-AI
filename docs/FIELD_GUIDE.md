@@ -34,6 +34,23 @@ python3 -B -m unittest discover -s tests -p 'test_store.py' -v
 
 通过时，乱序结果按原 SKU 清单归位，换序后的推荐指向实际输入文件。失败行只保留错误码，平局交人工复核，两者均不产生推荐文件。若任务不匹配、计数异常或索引缺失、重复、越界，整批暂停处理，已读取的行也不会提前输出推荐。
 
+## 验证网页与 Python 的处理规则
+
+[联调验收页](https://rabbitshady.github.io/ColorSense-AI/#delivery)在本地重放咖啡和庭院两组公开样片。打乱顺序是正常对照。故障演练覆盖重复、缺行、任务错配和单项超时。第一次的判定与复测记录均可在 JSON 中核对。
+
+| 操作 | 预期结果 |
+|---|---|
+| 交换一组输入，再乱序返回 | 按原任务号和行号对应 SKU，按该次输入顺序映射文件 |
+| 制造重复、缺行或跨任务结果 | 拦截整批，建议队列为空，按同一任务号重新取回完整结果 |
+| 单项超时后仅重试失败项 | 原成功项保持不变，重试项有独立任务号，保留原始索引 |
+
+在仓库根目录用 Python 3.9+ 和 Node.js 22.7+ 运行以下离线测试。跨语言测试把五种场景与四种输入顺序组合逐一送入网页和 Python 示例，核对两边的拒绝决定或建议清单。它验证交付规则，不测量模型准确率。
+
+```sh
+node --test tests/delivery.test.mjs
+python3 -B -m unittest discover -s tests -v
+```
+
 ## 系统联调 · 需要授权环境
 
 [公开站](https://rabbitshady.github.io/ColorSense-AI/)只供案例体验。以下步骤需要已获授权、支持批次接口的服务，公开仓库只提供[调用示例](../examples/store.py)和 [Python SDK](../sdk/colorsense.py)。
