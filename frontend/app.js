@@ -74,7 +74,7 @@ const icons = {
 const icon = (k) =>
   `<svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="1.65" fill="none" stroke-linejoin="round" stroke-linecap="round">${icons[k]}</svg>`;
 function slider(a, b) {
-  return `<figure class="photo"><img src="${b}" alt="版本 B"><img class="front" src="${a}" alt="版本 A"><span class="tag">A</span><span class="tagb">B</span><div class="divider"><span>${icon('drag')}</span></div><input type="range" min="1" max="99" value="50" aria-label="拖动对比两版色温"></figure>`;
+  return `<figure class="photo"><img src="${b}" fetchpriority="high" alt="版本 B"><img class="front" src="${a}" fetchpriority="high" alt="版本 A"><span class="tag">A</span><span class="tagb">B</span><div class="divider"><span>${icon('drag')}</span></div><input type="range" min="1" max="99" value="50" aria-label="拖动对比两版色温"></figure>`;
 }
 const dlg = $('dialog');
 document.addEventListener('input', (e) => {
@@ -188,7 +188,7 @@ function show() {
    <div class="row">${filter(category)}<span class="count"><b>${pad(ix + 1)}</b> / ${pad(round.length)}</span></div>
    <div class="row"><a href="#library">样片库</a><button id="prev" aria-label="上一张样片">${icon('prev')}</button><button id="forward" aria-label="下一张样片">${icon('next')}</button></div>
   </div>
-  <div class="strips" aria-label="切换样片">${round.map((img, n) => `<button class="shot" data-index="${n}" aria-label="${img.title}" title="${img.title}" aria-pressed="${ix === n}"><img src="${img.image_a}" alt="">${votes.some((v) => v.id.replace(/-R$/, '') === img.id) ? '<b>✓</b>' : ''}</button>`).join('')}</div>
+  <div class="strips" aria-label="切换样片">${round.map((img, n) => `<button class="shot" data-index="${n}" aria-label="${img.title}" title="${img.title}" aria-pressed="${ix === n}"><img src="${img.image_a.replace('images/', 'thumbs/')}" fetchpriority="low" alt="">${votes.some((v) => v.id.replace(/-R$/, '') === img.id) ? '<b>✓</b>' : ''}</button>`).join('')}</div>
  </div>
  <div class="metadata"><span>${locked ? c.id : orig.id}　${c.description}</span><span>摄影　${c.credit}　<a href="${c.origin}" target="_blank" rel="noreferrer">${c.license} ↗</a></span></div>
  ${votes.length && !locked ? `<button id="finish">查看本轮总结（${votes.length} 组）</button>` : ''}
@@ -196,6 +196,32 @@ function show() {
  <div class="footnote"><strong>色温偏好评估</strong><p>每组样片由同一原图调色而成。模型按两种输入顺序分别预先评估，换位后会读取对应结果。这里比较的是调色偏好，不能据此测量开尔文值或判断色彩还原是否准确。</p>
  <p>选择仅保留在当前页。切换类别或离开选片台会重开一轮，重选同一组会更新原记录。</p>
  <div class="row"><a href="#solutions">查看行业试点方案 →</a><a href="#api">核对系统接入 →</a><a href="#help">使用帮助 →</a></div></div>`;
+  const viewer = $('.viewer');
+  const pictures = Array.from(viewer.querySelectorAll('img'));
+  if (pictures.some((img) => !img.complete || !img.naturalWidth)) {
+    const notice = document.createElement('div');
+    notice.className = 'picture-status';
+    notice.setAttribute('role', 'status');
+    notice.textContent = '正在载入两版样片…';
+    viewer.append(notice);
+    const choices = Array.from(main.querySelectorAll('[data-vote]'));
+    if (!locked) choices.forEach((btn) => (btn.disabled = true));
+    Promise.all(pictures.map((img) => img.decode())).then(
+      () => {
+        if (!notice.isConnected) return;
+        notice.remove();
+        if (!locked) choices.forEach((btn) => (btn.disabled = false));
+      },
+      () => {
+        if (!notice.isConnected) return;
+        notice.textContent = '样片未能完整载入。';
+        const retry = document.createElement('button');
+        retry.textContent = '重新载入';
+        retry.onclick = show;
+        notice.append(retry);
+      },
+    );
+  }
   const active = $('.shot[aria-pressed=true]'),
     strip = $('.strips');
   strip.scrollLeft = active.offsetLeft - (strip.clientWidth - active.clientWidth) / 2;

@@ -288,7 +288,21 @@ main[data-page='desk'] {
 #full {
   padding: 8px 6px;
 }
+.picture-status {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  background: #131517;
+  color: #d4d7da;
+  font-size: 15px;
+}
 .viewer {
+  position: relative;
   display: grid;
   gap: 10px;
   height: clamp(360px, calc(100svh - 369px), 720px);
