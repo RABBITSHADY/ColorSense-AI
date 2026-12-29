@@ -1,50 +1,80 @@
-<img src="frontend/logo.svg" width="58" alt="ColorSense AI">
+# <img src="frontend/logo.svg" width="32" alt=""> ColorSense AI
 
-# ColorSense AI
+同一张商品照，两版调色。先看图做决定，再对照模型偏好，最后把选片意见交给品牌审核人。
 
-**同一幅画面，你选哪种色温？** 在两种调色之间先做自己的选择，再查看模型偏好，最后导出可复核的报告。
+**[打开选片台](https://rabbitshady.github.io/ColorSense-AI/)**　[12 组样片](https://rabbitshady.github.io/ColorSense-AI/#library)　[电商试点与排障](docs/FIELD_GUIDE.md)　[API 接入](docs/API.md)　[English](README_EN.md)
 
-[English](README_EN.md)　[体验入口（Pages 发布后生效）](https://rabbitshady.github.io/ColorSense-AI/)　[实机演示 MP4](frontend/demo.mp4)　[接入指南](docs/API.md)　[方案](docs/USE_CASES.md)
+[![ColorSense AI 选片台，拖动分界线比较冷暖变化](assets/home1440.png)](https://rabbitshady.github.io/ColorSense-AI/)
 
-![ColorSense 产品首页](assets/home1440.png)
+## 30 秒体验一次选片
 
-## 可以试什么
+1. 打开[午后咖啡](https://rabbitshady.github.io/ColorSense-AI/#play/1)，并排查看杯身和木桌。切到滑动对比，拖动分界线看看同一处细节。
+2. 选择 A 或 B，点击「查看 AI 选择」。下载 PDF，核对报告中的图片顺序和模型建议。
+3. 继续下一组，或在「本轮总结」保存个人选择记录。切换分类或离开选片台会重开一轮。
 
-1. 在 12 组授权素材中选择一类，滑动对比、交换顺序或放大细节。每个方向单独预评估。个人选择仅驻留页面内存。
-2. 揭晓 AI 偏好，查看原始分和图对内偏好概率。下载 PDF，继续下一组或查看个人总结。公开案例没有人工投票。
-3. 授权工作台提供真实上传与推理、批量任务、CSV 和 Excel 导出。结果需要人工确认，无法测量物理色温或给出跨场景绝对排名。
+公开站使用真实模型预计算结果，不接收上传。两种输入顺序分别计算，换位后读取对应结果。浏览器只在本页内存中保留选择，并在本地生成报告。
 
-![揭晓页](assets/compare1440.png)
+<details>
+<summary>查看揭晓页和移动端截图</summary>
 
-## 在本机运行公开版
+![偏好对照与报告下载](assets/compare1440.png)
 
-使用 Python 3，在本目录运行以下命令。打开终端提示的本机地址。前端无需安装 JS 依赖。
+<img src="assets/home390.png" width="300" alt="手机上的色温盲选">
+
+</details>
+
+[观看早期界面实录（MP4）](frontend/demo.mp4)　[摄影素材来源与许可](docs/RIGHTS.md)
+
+## 怎样把选片结果交还给运营？
+
+运营说「选 B」，但摄影师刚刚交换了左右图。若交接单只记下字母，最终上架的可能是另一张。试点需要把界面位置还原成具体的文件版本。
+
+| 业务要求 | 接入方式 | 验收动作 |
+|---|---|---|
+| 换序后仍能找到原文件 | 保留两张图片的版本号和输入顺序 | 对照[双向结果](frontend/cases.json)检查 PDF 中的图片、编号和建议 |
+| 批量结果回到正确的 SKU | 按任务号保存清单，用从 1 开始的返回行号匹配商品 | 调换两行结果，核对 [Python 示例](examples/store.py)能否还原商品编号 |
+| 部分样片失败时避免误用 | 区分成功、失败和平局，保留错误码 | 核对成功数加失败数等于提交数，失败项不写推荐，平局交人工复核 |
+
+[电商试点走查](docs/FIELD_GUIDE.md)给出顺序核对表、异常恢复步骤和复核单样例。另见[商品摄影、商业后期与手机白平衡测试](docs/USE_CASES.md)三种模拟场景。
+
+## 系统接入
+
+![公开案例与授权推理的系统架构](frontend/system.svg)
+
+**公开站**使用原生 JavaScript、CSS 和 Canvas，从 GitHub Pages 读取图片与 JSON。**授权工作台**通过 Flask 和 Waitress 调用 PyTorch CPU 推理服务，支持自有图片、每批 1–3 组的任务及 CSV、Excel 导出。部署方案涵盖 Docker Compose 与 Nginx。
+
+以下示例需要可信的授权服务和 Python 依赖 `requests`。在仓库根目录运行，按提示输入服务地址和访问码。请勿将 Pages 地址用作 API 地址。
+
+```python
+from getpass import getpass
+from sdk.colorsense import Client
+
+client = Client(input("Service origin: "), getpass("Invite: "))
+if not client.ready():
+    raise SystemExit("Service is not ready")
+
+result = client.compare(
+    "frontend/images/CS02a.jpg",
+    "frontend/images/CS02b.jpg",
+    "A white coffee cup on a wooden table.",
+)
+print(result["request_id"], result["winner"])
+```
+
+[接口说明](docs/API.md)　[Python SDK](sdk/colorsense.py)　[历史响应示例](frontend/example.json)　[模拟商品目录](examples/store.py)
+
+## 本地预览与发布
+
+在仓库根目录运行以下命令，用浏览器打开终端显示的地址。只需 Python 3，无需模型服务或前端依赖安装。
 
 ```sh
 python3 -m http.server 8000 --bind localhost --directory frontend
 ```
 
-独立构建使用 `python3 build.py`，校验前端清单并写入新目录 dist。使用 hash 路由与相对资源路径。GitHub Actions 仅将 dist 作为 Pages 站点发布。公开版无需后台，不接受自定义上传。
+在没有 `dist/` 的工作目录执行 `python3 build.py`，构建脚本会校验[文件清单](frontend.sha256)，再写入新目录。[发布工作流](.github/workflows/pages.yml)只将 `dist/` 部署到 GitHub Pages。
 
-## 工程设计
+## 实测范围与使用边界
 
-![系统架构](frontend/system.svg)
+一次本机短测使用 Apple M6、32 GiB 内存，单进程串行提交 CS01。首个 HTTP 请求耗时 314.14 ms，随后 12 次均成功，平均 184.69 ms，P95 为 201.42 ms。按最近秩法，12 次样本的 P95 等于最大值。该结果仅描述这次短测，无法推算并发容量或生产可用性。
 
-我把研究推理封装为可按需启动的服务，设计了案例交互、移动布局、报告和接入示例，搭建了离线于模型的静态展示路径，并以浏览器和 HTTP 回归验证交付。前端使用原生 JavaScript、CSS、Canvas 和浏览器文件接口。私有端使用 Flask、Waitress 与 PyTorch CPU，部署方案包含 Docker Compose 与 Nginx。
-
-```python
-from getpass import getpass
-from sdk.colorsense import Client
-client = Client(input("Service origin: "), getpass())
-print(client.compare("A.jpg", "B.jpg", "A cup beside a window.")["winner"])
-```
-
-SDK 依赖 requests。查看[模拟选片系统](examples/store.py)、[移动版](assets/home390.png)、[素材来源及许可](docs/RIGHTS.md)。
-
-## 可复核的边界
-
-Apple M6，32 GiB，单进程串行，案例 CS01，首个本机 HTTP 请求 314.14 ms，后续 12 次全部成功，平均 184.69 ms，P95 201.42 ms。P95 按最近秩取值，在本样本中等于最大值。此记录仅描述一次短测，不能外推并发能力、生产可用性或用户收益。
-
-本项目提供产品体验、前端实现、接口调用示例及相关解决方案文档。核心算法和模型权重涉及尚未完成的学术研究，当前阶段暂不对外公开。公开版本支持基于真实模型预计算结果的交互体验，实时推理功能通过授权的私有推理服务提供。
-
-后续优先验证不同部署平台的数值一致性、完善无障碍操作，并在受控条件下开展人工复核研究。
+公开样片没有人工投票标签。偏好概率只用于当前图对，不能解释为用户选择率、物理色温或跨场景排名。商品色准仍须对照实物与品牌色卡确认。公开范围包括产品前端、预计算案例、调用示例与方案文档，研究算法和模型权重保持私有。
